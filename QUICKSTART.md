@@ -17,28 +17,36 @@
 
 ## 🚀 快速安装
 
-### 1. 安装依赖
+### 方法1：自动安装（推荐）
 
 ```bash
-pip3 install click pyyaml
-```
+# 1. 在你的 vault 中创建工具目录
+cd /path/to/your/vault
+mkdir -p _vaultcli
+cd _vaultcli
 
-### 2. 设置别名
+# 2. 克隆项目
+git clone https://github.com/macshion/vault-janitor.git .
 
-```bash
-# 在 ~/.zshrc 中添加：
-echo 'alias vault="python3 /path/to/vault-janitor/vault.py"' >> ~/.zshrc
-
-# 使配置生效
-source ~/.zshrc
-```
-
-或者使用自动安装脚本：
-
-```bash
-cd /path/to/your/vault/_vaultcli
+# 3. 运行安装脚本
 chmod +x install.sh
 ./install.sh
+```
+
+安装脚本会自动：
+- ✅ 安装 Python 依赖 (click, pyyaml)
+- ✅ 创建 `vault` 命令别名
+- ✅ 复制配置文件模板
+
+### 方法2：手动安装
+
+```bash
+# 1. 安装依赖
+pip3 install click pyyaml
+
+# 2. 设置别名（替换为实际路径）
+echo 'alias vault="python3 /path/to/vault-janitor/vault.py"' >> ~/.zshrc
+source ~/.zshrc
 ```
 
 ## 🧪 测试命令

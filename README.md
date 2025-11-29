@@ -19,16 +19,32 @@ A powerful command-line tool for managing and maintaining Obsidian vaults. Keep 
 
 ### Installation
 
+**Option 1: Auto Install (Recommended)**
+
 ```bash
-# Clone the repository
+# Clone into your vault's _vaultcli directory
+cd /path/to/your/vault
+mkdir -p _vaultcli
+cd _vaultcli
+git clone https://github.com/macshion/vault-janitor.git .
+
+# Run installer (handles dependencies and alias)
+chmod +x install.sh
+./install.sh
+```
+
+**Option 2: Manual Install**
+
+```bash
+# Clone anywhere you like
 git clone https://github.com/macshion/vault-janitor.git
 cd vault-janitor
 
 # Install dependencies
-pip install click pyyaml
+pip3 install -r requirements.txt
 
-# Create alias (recommended)
-echo 'alias vault="python3 /path/to/vault-janitor/vault.py"' >> ~/.zshrc
+# Create alias (replace with your actual path)
+echo 'alias vault="python3 $(pwd)/vault.py"' >> ~/.zshrc
 source ~/.zshrc
 ```
 
@@ -36,16 +52,17 @@ source ~/.zshrc
 
 ```bash
 # Navigate to your Obsidian vault
-cd /path/to/your/obsidian/vault
+cd /path/to/your/vault
 
-# Copy the config template
-cp /path/to/vault-janitor/vault.config.yaml .
+# Check vault health
+vault check
 
-# Edit configuration to match your setup
-vim vault.config.yaml
-
-# Run your first command
+# View statistics
 vault stats
+
+# Optional: Customize configuration
+cp _vaultcli/vault.config.yaml _vaultcli/vault.config.yaml.custom
+vim _vaultcli/vault.config.yaml.custom
 ```
 
 ## 📖 Usage
